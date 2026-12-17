@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Prayer App Testing | MUSA Community</title>
+
+<link rel="icon" type="image/webp"
+href="https://prayer-app-testing.humorousorangutan2.chatgpt.site/musa-logo.webp">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font: 16px/1.55 system-ui, Arial, sans-serif;
+    color: #172338;
+    background: #f5f5f2;
+}
+
+header {
+    background: #142033;
+    color: white;
+    border-bottom: 3px solid #c1a478;
+    padding: 21px 5%;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 1080px;
+    margin: auto;
+}
+
+.brand-logo {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+}
+
+.brand b {
+    font-size: 14px;
+    letter-spacing: 1.3px;
+}
+
+.brand small {
+    display: block;
+    color: #bdc5d1;
+    font-size: 13px;
+}
+
+main {
+    max-width: 1080px;
+    margin: 42px auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 36px;
+    align-items: start;
+}
+
+.intro {
+    background: #142033;
+    color: white;
+    border-radius: 16px;
+    padding: 32px;
+    position: sticky;
+    top: 24px;
+}
+
+.eyebrow {
+    font-size: 14px;
+    color: #e0c298;
+    font-weight: 650;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.13;
+    margin: 15px 0;
+}
+
+p {
+    margin: 12px 0;
+}
+
+.intro p {
+    color: #d2d8e1;
+}
+
+.benefit {
+    font-size: 54px;
+    font-weight: 750;
+    color: #e0c298;
+    line-height: 1;
+    margin: 26px 0 6px;
+}
+
+.benefit-label {
+    font-weight: 650;
+}
+
+.facts {
+    margin: 26px 0 16px;
+    padding-top: 20px;
+    border-top: 1px solid #48515d;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.facts b {
+    font-size: 25px;
+    color: white;
+    display: block;
+}
+
+.facts span {
+    color: #cbd3df;
+    font-size: 14px;
+}
+
+.availability {
+    margin-top: 28px;
+    background: #22334a;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.track {
+    height: 6px;
+    background: #4b586e;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.fill {
+    height: 6px;
+    background: #d8b884;
+    width: 0;
+    transition: width .25s;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #e1e3e5;
+    border-radius: 16px;
+    padding: 30px;
+}
+
+h2 {
+    font-size: 23px;
+    margin: 0 0 4px;
+}
+
+.muted {
+    color: #626a76;
+    font-size: 14px;
+}
+
+label.field {
+    display: block;
+    margin: 19px 0 6px;
+    font-weight: 650;
+    font-size: 15px;
+}
+
+input[type=text],
+input[type=email] {
+    width: 100%;
+    border: 1px solid #c8cbd1;
+    border-radius: 8px;
+    font: inherit;
+    padding: 12px;
+    background: white;
+}
+
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid #94713c;
+    outline-offset: 3px;
+}
+
+fieldset {
+    border: 0;
+    padding: 0;
+    margin: 25px 0 18px;
+}
+
+legend {
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.check {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    margin: 13px 0;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.check input {
+    accent-color: #142033;
+    width: 19px;
+    height: 19px;
+    flex: none;
+    margin-top: 3px;
+}
+
+.consent {
+    border-top: 1px solid #e1e3e5;
+    padding-top: 13px;
+}
+
+.submit {
+    width: 100%;
+    background: #142033;
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    border: 0;
+    border-radius: 9px;
+    padding: 15px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.submit:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.message {
+    margin: 16px 0 0;
+    border-radius: 8px;
+    padding: 12px;
+    background: #f0f4ed;
+    color: #235537;
+}
+
+.error {
+    background: #fbefed;
+    color: #8d3027;
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    text-align: center;
+    font-size: 14px;
+    color: #6a7280;
+    padding: 12px 16px 25px;
+}
+
+#closed {
+    padding: 22px 0;
+}
+
+@media(max-width:740px) {
+    main {
+        display: block;
+        margin: 20px auto;
+        padding: 0 14px;
+    }
+
+    .intro {
+        position: static;
+        padding: 24px;
+        margin-bottom: 16px;
+    }
+
+    .panel {
+        padding: 22px;
+    }
+
+    .benefit {
+        font-size: 45px;
+    }
+
+    header {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+
+        <img class="brand-logo"
+        src="https://prayer-app-testing.humorousorangutan2.chatgpt.site/musa-logo.webp"
+        alt="MUSA Logo">
+
+        <div>
+            <b>MUSA REAL ESTATE COMMUNITY</b>
+            <small>Exclusive Student Benefits</small>
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+<section class="intro">
+
+    <div class="eyebrow">
+        MUSA VIP STUDENT BENEFIT
+    </div>
+
+    <h1>Prayer App Testing</h1>
+
+    <p>
+        Support the pre-launch testing of a Muslim prayer app
+        and share honest feedback on your experience.
+        Muslim and non-Muslim VIP students are welcome.
+    </p>
+
+    <div class="benefit">25% OFF</div>
+
+    <div class="benefit-label">
+        Membership Subscription
+    </div>
+
+    <p>
+        Upon successful completion of the testing period.
+    </p>
+
+    <div class="facts">
+
+        <div>
+            <b>14 Days</b>
+            <span>Consecutive testing</span>
+        </div>
+
+        <div>
+            <b>Android</b>
+            <span>Devices only</span>
+        </div>
+
+    </div>
+
+    <div class="availability">
+
+        <strong id="slots">Checking availability...</strong>
+
+        <div class="track">
+            <div id="fill" class="fill"></div>
+        </div>
+
+        <p style="font-size:14px; margin-bottom:0;">
+            First-come, first-served.
+            14 slots total. VIP membership subject to verification.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="panel">
+
+<div id="formWrap">
+
+    <h2>Prayer App Testing Registration</h2>
+
+    <p class="muted">
+        Complete your details to request an invitation.
+    </p>
+
+    <form id="register">
+
+        <label class="field" for="name">
+            Full Name *
+        </label>
+
+        <input type="text"
+        id="name"
+        name="name"
+        autocomplete="name"
+        maxlength="100"
+        placeholder="Enter your full name"
+        required>
+
+        <label class="field" for="discord">
+            Discord Username *
+        </label>
+
+        <input type="text"
+        id="discord"
+        name="discord"
+        maxlength="80"
+        placeholder="Enter your Discord username"
+        required>
+
+        <label class="field" for="email">
+            Gmail Address *
+        </label>
+
+        <input type="email"
+        id="email"
+        name="email"
+        maxlength="180"
+        autocomplete="email"
+        placeholder="yourname@gmail.com"
+        required>
+
+        <div class="muted">
+            Use the Google account linked to your Play Store.
+        </div>
+
+        <fieldset>
+
+            <legend>Eligibility & Commitment *</legend>
+
+            <label class="check">
+                <input type="checkbox" name="vip" required>
+                I am currently a MUSA VIP member.
+            </label>
+
+            <label class="check">
+                <input type="checkbox" name="android" required>
+                I have an Android device.
+            </label>
+
+            <label class="check">
+                <input type="checkbox" name="commit" required>
+                I can test the app for 14 consecutive days.
+            </label>
+
+            <label class="check">
+                <input type="checkbox" name="feedback" required>
+                I agree to provide honest testing feedback.
+            </label>
+
+        </fieldset>
+
+        <label class="check consent">
+            <input type="checkbox" name="consent" required>
+
+            <span>
+                I consent to MUSA Management using my details
+                to verify registration and sharing my Gmail
+                address with the app testing team for invitation purposes.
+            </span>
+
+        </label>
+
+        <button class="submit" id="send" type="submit" disabled>
+            Submit Registration
+        </button>
+
+        <div id="message"
+        class="message hidden"
+        role="status"
+        aria-live="polite"></div>
+
+    </form>
+
+</div>
+
+<div id="closed" class="hidden">
+
+    <h2>Registration Closed</h2>
+
+    <p>
+        All 14 slots have been reserved.
+        Thank you for your interest and support.
+    </p>
+
+</div>
+
+<div id="success" class="hidden">
+
+    <h2>Thank You for Registering!</h2>
+
+    <p>
+        Your registration has been received.
+        MUSA Management will verify your VIP membership.
+        If eligible, you will receive an app invitation
+        via your registered Gmail address.
+    </p>
+
+    <p class="muted">
+        The discount is awarded after successful completion
+        of the 14-day testing period and honest feedback.
+    </p>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+    MUSA Management Team
+</footer>
+
+<script>
+
+const API =
+"https://prayer-app-testing.humorousorangutan2.chatgpt.site";
+
+const $ = id => document.getElementById(id);
+
+let open = false;
+let finished = false;
+
+function update(count) {
+
+    count = Math.max(0, Math.min(14, count));
+
+    $("slots").textContent =
+        (14 - count) + " of 14 slots remaining";
+
+    $("fill").style.width =
+        (count / 14 * 100) + "%";
+
+    open = count < 14;
+
+    $("send").disabled = !open;
+
+    if (!open && !finished) {
+
+        $("formWrap").classList.add("hidden");
+        $("closed").classList.remove("hidden");
+
+    }
+}
+
+function msg(message) {
+
+    $("message").textContent = message;
+    $("message").className = "message error";
+
+}
+
+async function status() {
+
+    try {
+
+        const response = await fetch(API + "/api/status", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error();
+        }
+
+        const data = await response.json();
+
+        update(data.count);
+
+    } catch (error) {
+
+        $("slots").textContent = "Availability unavailable";
+
+        msg(
+            "Registration is temporarily unavailable. " +
+            "Please refresh and try again."
+        );
+
+    }
+}
+
+status();
+
+$("register").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    if (!open) return;
+
+    const form = new FormData(e.target);
+
+    const data = {
+
+        name: form.get("name"),
+        discord: form.get("discord"),
+        email: form.get("email"),
+
+        vip: form.has("vip"),
+        android: form.has("android"),
+        commit: form.has("commit"),
+        feedback: form.has("feedback"),
+        consent: form.has("consent")
+
+    };
+
+    $("send").disabled = true;
+    $("send").textContent = "Submitting...";
+    $("message").classList.add("hidden");
+
+    try {
+
+        const response = await fetch(API + "/api/register", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(data)
+
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+
+            msg(
+                result.error ||
+                "Unable to register. Please try again."
+            );
+
+            if (response.status === 409 && result.full) {
+                update(14);
+            }
+
+            return;
+        }
+
+        finished = true;
+
+        $("formWrap").classList.add("hidden");
+        $("success").classList.remove("hidden");
+
+        update(result.count);
+
+    } catch (error) {
+
+        msg("Connection problem. Please try again.");
+
+    } finally {
+
+        $("send").disabled = !open || finished;
+        $("send").textContent = "Submit Registration";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
